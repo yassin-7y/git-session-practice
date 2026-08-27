@@ -23,6 +23,19 @@ class Library:
             print(book)
         print("---------------------------\n")
 
+    def borrow_book(self,title):
+        for i in self.books:
+            if i.title == title:
+                if i.is_borrowed == False:
+                    i.is_borrowed = True
+                    print("borrowed successful")
+                else :
+                    print("it's unavailable")
+                return
+
+        print("the book not found in library")             
+
+                    
     # ==========================================
     # NEW FEATURE TASK: Implement borrow_book
     # ==========================================
@@ -43,3 +56,5 @@ if __name__ == "__main__":
     my_library.add_book(book2)
     
     my_library.list_books()
+    my_library.borrow_book("To Kill a Mockingbird")
+    my_library.borrow_book("To Kill a Mockingbird")
